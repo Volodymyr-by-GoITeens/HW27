@@ -1,83 +1,70 @@
-/*
-.menu {
- margin: 0;
- padding: 0;
- list-style: none;
- display: flex;
+.bar {
+    position: fixed;
+    top: 0;
+    left: -400px;
+    width: 400px;
+    height: 100%;
+    background-color: darkgrey;
+    color: white;
+    transition: left 0.5s ease;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
 }
 
-.menu-item {
- position: relative;
- margin-right: 15px;
- outline: 2px solid tomato;
-}
-
-.menu-item:hover .submenu {
- display: block;
-}
-
-.menu-item:hover .menu-link {
- background-color: palevioletred;
-}
-
-.menu-link {
- display: block;
- padding: 10px 20px;
- text-decoration: none;
- background-color: teal;
- color: white;
-}
-
-.submenu {
- position: absolute;
- width: 100%;
- top: 100%;
- left: 0;
- margin: 0;
- list-style: none;
- padding: 10px;
- background-color: #ccc;
- display: none;
-}
-
-.submenu a {
- text-decoration: none;
-}*/
-header {
-    background-color: gray;
-    color: aliceblue;
-    padding: 3px 60px;
-}
-h1 {
+.bar-button {
+    transform: rotate(90deg) translateY(50%);
+    top: 100%;
+    right: -40px;
+    width: 1000px;
+    padding: 12px;
+    transform-origin: right center;
+    background-color: darkgray;
+    color: white;
+    position: absolute;
     text-align: center;
+    transition: color 0.5s ease;
 }
-header:hover {
-    padding-bottom: 7px;
+
+
+
+.bar:hover {
+    left: 0;
 }
-header:hover h1 {
-    display: none;
+.bar:hover .bar-button {
+    color: darkgray;
 }
-header ul {
-    display: none;
-}
-header:hover ul {
+
+.bar-list {
+    list-style: none;
+    row-gap: 35px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    padding-top: 300px;
 }
-li:before {
+
+.bar-item {
+    position: relative;
+    margin-left: 100px;
+}
+
+.bar-item::before {
     content: "";
-    margin-right: 7px;
-    padding: 0 8.5px;
-    width: 17px;
-    height: 17px;
+    position: absolute;
+    display: inline-block;
+    left: -60px;
+    top: -11px;
+    width: 27px;
+    height: 27px;
     border: 3px solid black;
-    background-color: orange;
     transform: rotate(45deg);
+    background-color: orange;
 }
-a {
-    color: aliceblue;
+
+.bar-link {
+    color: white;
+    text-decoration: none;
+    transition: color 0.5s ease;
 }
-a:hover {
+
+.bar-link:hover {
     color: orange;
 }
